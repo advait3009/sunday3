@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Asha's Advance Naturopathy & Skin Clinic | Bhopal</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #2d7a4f;
+    --dark-green: #1a5c38;
+    --lime: #5fb05f;
+    --mint: #e6f5ee;
+    --amber: #d97706;
+    --white: #ffffff;
+    --off-white: #fafdf8;
+    --dark: #1a2412;
+    --gray: #5a6a52;
+    --border: #d4e8d4;
+    --text: #2c3a28;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Nunito Sans', sans-serif; color: var(--text); background: var(--white); }
+
+  /* EMERGENCY BAR */
+  .emergency-bar {
+    background: var(--amber); padding: 0.5rem 5%;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.78rem; color: white;
+  }
+  .emergency-bar strong { font-weight: 800; }
+  .emergency-bar a { color: white; font-weight: 700; }
+
+  /* NAV */
+  nav {
+    background: var(--white); position: sticky; top: 0; z-index: 100;
+    border-bottom: 2px solid var(--green);
+    box-shadow: 0 2px 12px rgba(45,122,79,0.1);
+  }
+  .nav-top { background: var(--dark-green); padding: 0.3rem 5%; display: flex; justify-content: flex-end; gap: 1.5rem; }
+  .nav-top a { color: rgba(255,255,255,0.8); font-size: 0.75rem; text-decoration: none; transition: color 0.2s; }
+  .nav-top a:hover { color: white; }
+  .nav-main { display: flex; align-items: center; justify-content: space-between; padding: 0 5%; height: 76px; }
+  .logo { display: flex; align-items: center; gap: 1rem; }
+  .logo-mark { width: 55px; height: 55px; background: var(--green); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; flex-shrink: 0; }
+  .logo-text h1 { font-family: 'Lora', serif; font-size: 1.1rem; color: var(--dark-green); font-weight: 600; }
+  .logo-text p { font-size: 0.68rem; color: var(--gray); text-transform: uppercase; letter-spacing: 1.5px; margin-top: 0.1rem; }
+  .nav-links { display: flex; list-style: none; }
+  .nav-links > li > a { display: block; padding: 0.8rem 1rem; color: var(--text); font-size: 0.88rem; font-weight: 700; text-decoration: none; transition: color 0.2s; position: relative; }
+  .nav-links > li > a::after { content: ''; position: absolute; bottom: 0; left: 1rem; right: 1rem; height: 2px; background: var(--green); transform: scaleX(0); transition: transform 0.3s; }
+  .nav-links > li:hover > a { color: var(--green); }
+  .nav-links > li:hover > a::after { transform: scaleX(1); }
+  .nav-phone { display: flex; align-items: center; gap: 0.5rem; }
+  .nav-phone span { font-size: 0.75rem; color: var(--gray); }
+  .nav-phone strong { font-size: 0.95rem; color: var(--green); }
+  .nav-appt { background: var(--green); color: white; padding: 0.65rem 1.5rem; font-size: 0.82rem; font-weight: 800; border: none; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; font-family: 'Nunito Sans', sans-serif; transition: background 0.3s; }
+  .nav-appt:hover { background: var(--dark-green); }
+
+  /* HERO */
+  .hero { position: relative; overflow: hidden; }
+  .hero-carousel { display: flex; transition: transform 0.8s cubic-bezier(0.4,0,0.2,1); }
+  .hc-slide { min-width: 100%; height: 540px; position: relative; display: flex; align-items: center; }
+  .hc-bg { position: absolute; inset: 0; }
+  .hcs1 .hc-bg { background: linear-gradient(160deg, #1a5c38 0%, #2d7a4f 45%, #3d9a6a 80%, #5fb05f33 100%); }
+  .hcs2 .hc-bg { background: linear-gradient(160deg, #2a4a1a 0%, #3a6a2a 45%, #5a8a3a 80%, #8ab05a33 100%); }
+  .hcs3 .hc-bg { background: linear-gradient(160deg, #1a3a3a 0%, #2a5a5a 45%, #3a7a7a 80%, #5aa0a033 100%); }
+  .hc-pattern {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle at 20% 50%, rgba(95,176,95,0.15) 0%, transparent 50%),
+                      radial-gradient(circle at 80% 20%, rgba(255,255,255,0.05) 0%, transparent 40%);
+  }
+  .hc-content { position: relative; z-index: 2; padding: 0 8%; max-width: 680px; }
+  .hc-tag { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(95,176,95,0.2); border: 1px solid rgba(95,176,95,0.4); color: rgba(255,255,255,0.9); padding: 0.3rem 1rem; font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1.2rem; border-radius: 2px; }
+  .hc-title { font-family: 'Lora', serif; font-size: clamp(2rem, 4vw, 3rem); color: white; line-height: 1.2; margin-bottom: 1rem; font-weight: 600; }
+  .hc-title em { font-style: italic; color: #a8d8a8; }
+  .hc-desc { color: rgba(255,255,255,0.8); font-size: 0.98rem; line-height: 1.8; margin-bottom: 2rem; }
+  .hc-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-g { background: white; color: var(--green); padding: 0.85rem 2rem; font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; border: none; cursor: pointer; transition: all 0.3s; font-family: 'Nunito Sans', sans-serif; text-decoration: none; display: inline-block; border-radius: 2px; }
+  .btn-g:hover { background: var(--lime); color: white; }
+  .btn-g2 { background: transparent; color: white; padding: 0.85rem 2rem; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; border: 2px solid rgba(255,255,255,0.6); cursor: pointer; transition: all 0.3s; font-family: 'Nunito Sans', sans-serif; text-decoration: none; display: inline-block; border-radius: 2px; }
+  .btn-g2:hover { border-color: white; background: rgba(255,255,255,0.1); }
+  .hero-indicators { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); display: flex; gap: 0.5rem; z-index: 10; }
+  .hind { width: 32px; height: 4px; background: rgba(255,255,255,0.3); border-radius: 2px; cursor: pointer; transition: all 0.3s; }
+  .hind.active { background: white; width: 56px; }
+  .hero-nav-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 10; width: 50px; height: 50px; border-radius: 50%; background: rgba(255,255,255,0.15); border: 2px solid rgba(255,255,255,0.5); color: white; font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s; }
+  .hero-nav-btn:hover { background: var(--green); border-color: var(--green); }
+  .hero-prev { left: 2rem; }
+  .hero-next { right: 2rem; }
+
+  /* SERVICES STRIP */
+  .services-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; background: var(--dark-green); }
+  .ss-item { padding: 1.8rem 1.5rem; border-right: 1px solid rgba(255,255,255,0.1); cursor: pointer; transition: background 0.3s; display: flex; align-items: center; gap: 1rem; }
+  .ss-item:hover { background: rgba(255,255,255,0.1); }
+  .ss-icon { font-size: 1.8rem; flex-shrink: 0; }
+  .ss-title { font-size: 0.82rem; color: white; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+  .ss-sub { font-size: 0.72rem; color: rgba(255,255,255,0.6); margin-top: 0.2rem; }
+
+  /* ABOUT */
+  .about { padding: 5rem 8%; background: var(--off-white); }
+  .about-wrapper { display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; align-items: center; }
+  .about-img { position: relative; }
+  .doc-circle { width: 300px; height: 300px; border-radius: 50%; background: linear-gradient(135deg, var(--green) 0%, var(--dark-green) 100%); display: flex; align-items: center; justify-content: center; font-size: 7rem; margin: 0 auto; border: 8px solid white; box-shadow: 0 20px 60px rgba(45,122,79,0.25); }
+  .about-badges { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 2rem; justify-content: center; }
+  .badge { background: white; border: 1px solid var(--border); padding: 0.4rem 1rem; font-size: 0.72rem; font-weight: 700; color: var(--green); text-transform: uppercase; letter-spacing: 1px; border-radius: 2px; }
+  .about-text h2 { font-family: 'Lora', serif; font-size: 2rem; color: var(--dark); margin-bottom: 1rem; font-weight: 600; }
+  .about-text h2 em { font-style: italic; color: var(--green); }
+  .about-text p { color: var(--gray); line-height: 1.9; margin-bottom: 1rem; font-size: 0.95rem; }
+  .about-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin: 2rem 0; }
+  .ag-item { text-align: center; padding: 1.2rem; background: white; border: 1px solid var(--border); border-radius: 4px; }
+  .ag-num { font-family: 'Lora', serif; font-size: 2rem; color: var(--green); font-weight: 600; }
+  .ag-lbl { font-size: 0.7rem; color: var(--gray); text-transform: uppercase; letter-spacing: 1.5px; margin-top: 0.3rem; }
+  .contact-strip { background: var(--mint); padding: 1.2rem 1.5rem; border-left: 4px solid var(--green); display: flex; align-items: center; gap: 1rem; margin-top: 1.5rem; }
+  .cs-icon { font-size: 1.4rem; }
+  .cs-label { font-size: 0.7rem; color: var(--green); font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+  .cs-val { font-size: 0.95rem; font-weight: 700; color: var(--dark); }
+
+  /* TREATMENTS */
+  .treatments { padding: 5rem 8%; }
+  .treatments-header { margin-bottom: 3rem; }
+  .treatments-header h2 { font-family: 'Lora', serif; font-size: 2.2rem; color: var(--dark); }
+  .treatments-header h2 em { font-style: italic; color: var(--green); }
+  .treatments-header p { color: var(--gray); margin-top: 0.8rem; font-size: 0.95rem; max-width: 500px; line-height: 1.8; }
+  .treatments-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .treatment-card { border: 1px solid var(--border); overflow: hidden; transition: all 0.3s; }
+  .treatment-card:hover { box-shadow: 0 12px 40px rgba(45,122,79,0.12); transform: translateY(-4px); border-color: var(--lime); }
+  .tc-header { padding: 1.8rem 1.8rem 1.2rem; background: var(--mint); border-bottom: 1px solid var(--border); }
+  .tc-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+  .tc-title { font-family: 'Lora', serif; font-size: 1.15rem; font-weight: 600; color: var(--dark); }
+  .tc-body { padding: 1.5rem 1.8rem; }
+  .tc-body p { font-size: 0.85rem; color: var(--gray); line-height: 1.8; }
+  .tc-list { list-style: none; margin-top: 1rem; }
+  .tc-list li { font-size: 0.82rem; color: var(--text); padding: 0.3rem 0; display: flex; gap: 0.5rem; }
+  .tc-list li::before { content: '✓'; color: var(--green); font-weight: 800; flex-shrink: 0; }
+
+  /* INFO RESOURCES */
+  .resources { padding: 4rem 8%; background: var(--dark-green); }
+  .resources h2 { font-family: 'Lora', serif; font-size: 2rem; color: white; margin-bottom: 0.5rem; }
+  .resources p { color: rgba(255,255,255,0.7); margin-bottom: 2.5rem; }
+  .res-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .res-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); padding: 1.8rem 1.5rem; cursor: pointer; transition: all 0.3s; }
+  .res-card:hover { background: rgba(255,255,255,0.15); border-color: var(--lime); }
+  .res-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .res-title { font-size: 0.9rem; font-weight: 800; color: white; }
+  .res-desc { font-size: 0.78rem; color: rgba(255,255,255,0.6); margin-top: 0.5rem; line-height: 1.6; }
+
+  /* TESTIMONIALS */
+  .testimonials { padding: 5rem 8%; background: var(--off-white); }
+  .test-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem; }
+  .test-header-row h2 { font-family: 'Lora', serif; font-size: 2rem; color: var(--dark); }
+  .test-header-row h2 em { font-style: italic; color: var(--green); }
+  .test-slider { position: relative; overflow: hidden; }
+  .test-track { display: flex; transition: transform 0.7s ease; }
+  .t-slide { min-width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .t-card { background: white; padding: 2rem; border: 1px solid var(--border); border-radius: 4px; position: relative; }
+  .t-card::before { content: '❝'; font-size: 3rem; color: var(--lime); opacity: 0.4; position: absolute; top: 0.5rem; right: 1.2rem; line-height: 1; }
+  .t-rating { color: var(--amber); font-size: 0.9rem; margin-bottom: 1rem; }
+  .t-text { font-size: 0.88rem; color: var(--gray); line-height: 1.8; font-style: italic; }
+  .t-author { display: flex; align-items: center; gap: 0.8rem; margin-top: 1.5rem; padding-top: 1.2rem; border-top: 1px solid var(--border); }
+  .t-av { width: 40px; height: 40px; border-radius: 50%; background: var(--green); display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+  .t-name { font-size: 0.88rem; font-weight: 800; color: var(--dark); }
+  .t-loc { font-size: 0.72rem; color: var(--gray); }
+  .test-nav-row { display: flex; gap: 0.5rem; justify-content: center; margin-top: 1.5rem; }
+  .tn-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--border); cursor: pointer; transition: all 0.3s; }
+  .tn-dot.active { background: var(--green); }
+
+  /* APPOINTMENT */
+  .appointment { padding: 5rem 8%; }
+  .appt-layout { display: grid; grid-template-columns: 1.3fr 1fr; gap: 4rem; }
+  .appt-form { background: var(--mint); padding: 3rem; }
+  .appt-form h2 { font-family: 'Lora', serif; font-size: 1.8rem; color: var(--dark); margin-bottom: 2rem; }
+  .appt-form h2 em { color: var(--green); }
+  .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .fg { margin-bottom: 1.2rem; }
+  .fg label { display: block; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--dark-green); margin-bottom: 0.4rem; }
+  .fg input, .fg select, .fg textarea { width: 100%; padding: 0.8rem 1rem; border: 1px solid var(--border); font-size: 0.88rem; font-family: 'Nunito Sans', sans-serif; background: white; outline: none; border-radius: 2px; transition: border-color 0.3s; }
+  .fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--green); }
+  .sbtn { background: var(--green); color: white; padding: 1rem 2rem; font-size: 0.9rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; border: none; cursor: pointer; width: 100%; font-family: 'Nunito Sans', sans-serif; transition: background 0.3s; border-radius: 2px; }
+  .sbtn:hover { background: var(--dark-green); }
+  .appt-info h3 { font-family: 'Lora', serif; font-size: 1.6rem; color: var(--dark); margin-bottom: 2rem; }
+  .appt-info-cards { display: flex; flex-direction: column; gap: 1rem; }
+  .aic { display: flex; gap: 1rem; background: var(--off-white); padding: 1.2rem; border-radius: 4px; border: 1px solid var(--border); }
+  .aic-icon { font-size: 1.4rem; flex-shrink: 0; }
+  .aic-title { font-size: 0.7rem; color: var(--green); font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+  .aic-val { font-size: 0.9rem; color: var(--dark); margin-top: 0.3rem; line-height: 1.6; }
+  .naturo-highlight { background: var(--green); color: white; padding: 1.5rem; text-align: center; margin-top: 1.5rem; border-radius: 4px; }
+  .naturo-highlight h4 { font-family: 'Lora', serif; font-size: 1.2rem; margin-bottom: 0.5rem; font-style: italic; }
+  .naturo-highlight p { font-size: 0.82rem; opacity: 0.85; line-height: 1.6; }
+
+  /* FOOTER */
+  footer { background: var(--dark); color: rgba(255,255,255,0.7); }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; padding: 4rem 8%; }
+  .fb-logo { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+  .fb-logo-mark { width: 44px; height: 44px; background: var(--green); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+  .fb-logo-text h3 { font-family: 'Lora', serif; font-size: 1rem; color: white; }
+  .fb-logo-text p { font-size: 0.68rem; color: rgba(255,255,255,0.5); }
+  .footer-desc { font-size: 0.84rem; line-height: 1.8; }
+  .fcol h4 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 2px; color: var(--lime); margin-bottom: 1rem; font-weight: 800; }
+  .fcol ul { list-style: none; }
+  .fcol ul li { margin-bottom: 0.6rem; }
+  .fcol ul li a { color: rgba(255,255,255,0.6); font-size: 0.84rem; text-decoration: none; transition: color 0.3s; }
+  .fcol ul li a:hover { color: var(--lime); }
+  .footer-bottom { background: #111; padding: 1rem 8%; text-align: center; font-size: 0.78rem; }
+
+  @media (max-width: 768px) {
+    .about-wrapper, .appt-layout, .treatments-grid, .res-grid, .t-slide, .frow { grid-template-columns: 1fr; }
+    .services-strip { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- EMERGENCY BAR -->
+<div class="emergency-bar">
+  <span>📞 For appointments: <strong>+91-8401967133</strong></span>
+  <span>Mon–Sat | Zone-1, Behind Star Arcade, M P Nagar, Bhopal</span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-top">
+    <a href="#">Patient Resources</a>
+    <a href="#">Health Education</a>
+    <a href="#appointment">Book Online</a>
+    <a href="#">Our Team</a>
+  </div>
+  <div class="nav-main">
+    <div class="logo">
+      <div class="logo-mark">🌿</div>
+      <div class="logo-text">
+        <h1>Dr. Asha's Advance Naturopathy & Skin Clinic</h1>
+        <p>Natural Healing · Advanced Dermatology · Bhopal</p>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#treatments">Treatments</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#appointment">Contact</a></li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:1.5rem;">
+      <div class="nav-phone">
+        <div>
+          <span>Call Us</span><br>
+          <strong>+91-8401967133</strong>
+        </div>
+      </div>
+      <button class="nav-appt" onclick="document.getElementById('appointment').scrollIntoView({behavior:'smooth'})">Book Now</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO CAROUSEL -->
+<div class="hero">
+  <div class="hero-carousel" id="heroC">
+    <div class="hc-slide hcs1">
+      <div class="hc-bg"></div>
+      <div class="hc-pattern"></div>
+      <div class="hc-content">
+        <div class="hc-tag">🌿 Naturopathy + Dermatology</div>
+        <h2 class="hc-title">Healing Through <em>Nature's</em><br>Intelligence</h2>
+        <p class="hc-desc">Where ancient naturopathic wisdom meets modern dermatological science. Dr. Asha's clinic offers a unique holistic approach to skin and overall wellness.</p>
+        <div class="hc-btns">
+          <a class="btn-g" href="#appointment">Book Consultation</a>
+          <a class="btn-g2" href="#treatments">Explore Treatments</a>
+        </div>
+      </div>
+    </div>
+    <div class="hc-slide hcs2">
+      <div class="hc-bg"></div>
+      <div class="hc-pattern"></div>
+      <div class="hc-content">
+        <div class="hc-tag">🌱 Advanced Skin Care</div>
+        <h2 class="hc-title">Radiant Skin,<br><em>Naturally Achieved</em></h2>
+        <p class="hc-desc">8 years of expertise in naturopathic skin treatments. Safe, effective, and sustainable solutions for all your dermatological concerns.</p>
+        <div class="hc-btns">
+          <a class="btn-g" href="#treatments">Our Treatments</a>
+          <a class="btn-g2" href="#about">About the Clinic</a>
+        </div>
+      </div>
+    </div>
+    <div class="hc-slide hcs3">
+      <div class="hc-bg"></div>
+      <div class="hc-pattern"></div>
+      <div class="hc-content">
+        <div class="hc-tag">✨ Holistic Wellness</div>
+        <h2 class="hc-title">Complete Wellness,<br><em>Inside & Out</em></h2>
+        <p class="hc-desc">From detox therapies to advanced skin treatments — comprehensive naturopathic care to restore your body's natural balance and skin health.</p>
+        <div class="hc-btns">
+          <a class="btn-g" href="#appointment">Start Your Journey</a>
+          <a class="btn-g2" href="#testimonials">Patient Stories</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="hero-nav-btn hero-prev" onclick="hcPrev()">&#8592;</button>
+  <button class="hero-nav-btn hero-next" onclick="hcNext()">&#8594;</button>
+  <div class="hero-indicators">
+    <div class="hind active" onclick="hcGo(0)"></div>
+    <div class="hind" onclick="hcGo(1)"></div>
+    <div class="hind" onclick="hcGo(2)"></div>
+  </div>
+</div>
+
+<!-- SERVICES STRIP -->
+<div class="services-strip">
+  <div class="ss-item">
+    <div class="ss-icon">🌿</div>
+    <div>
+      <div class="ss-title">Naturopathy</div>
+      <div class="ss-sub">Natural healing therapies</div>
+    </div>
+  </div>
+  <div class="ss-item">
+    <div class="ss-icon">✨</div>
+    <div>
+      <div class="ss-title">Skin Treatments</div>
+      <div class="ss-sub">Advanced dermatology care</div>
+    </div>
+  </div>
+  <div class="ss-item">
+    <div class="ss-icon">🧘</div>
+    <div>
+      <div class="ss-title">Detox & Wellness</div>
+      <div class="ss-sub">Body purification programs</div>
+    </div>
+  </div>
+  <div class="ss-item">
+    <div class="ss-icon">📅</div>
+    <div>
+      <div class="ss-title">Book Appointment</div>
+      <div class="ss-sub">Call: +91-8401967133</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-wrapper">
+    <div class="about-img">
+      <div class="doc-circle">👩‍⚕️</div>
+      <div class="about-badges">
+        <div class="badge">BNYS</div>
+        <div class="badge">8+ Years</div>
+        <div class="badge">Naturopathy</div>
+        <div class="badge">Dermatology</div>
+      </div>
+    </div>
+    <div class="about-text">
+      <h2>About <em>Dr. Asha's</em> Advance Clinic</h2>
+      <p>Dr. Asha's Advance Naturopathy & Skin Clinic is a unique healthcare destination in Bhopal that integrates the healing power of naturopathy with advanced dermatological science. Situated in Zone-1, Behind Star Arcade, MP Nagar, the clinic has been serving the community for over 8 years.</p>
+      <p>Unlike conventional clinics, Dr. Asha's approach addresses the root cause of skin and health issues through natural therapies, dietary guidance, lifestyle modifications, and targeted dermatological treatments — delivering lasting wellness, not just symptomatic relief.</p>
+      <div class="about-grid">
+        <div class="ag-item">
+          <div class="ag-num">8+</div>
+          <div class="ag-lbl">Years of Practice</div>
+        </div>
+        <div class="ag-item">
+          <div class="ag-num">2K+</div>
+          <div class="ag-lbl">Happy Patients</div>
+        </div>
+        <div class="ag-item">
+          <div class="ag-num">15+</div>
+          <div class="ag-lbl">Treatments Offered</div>
+        </div>
+      </div>
+      <div class="contact-strip">
+        <div class="cs-icon">📞</div>
+        <div>
+          <div class="cs-label">Direct Appointment Line</div>
+          <div class="cs-val">+91-8401967133</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TREATMENTS -->
+<section class="treatments" id="treatments">
+  <div class="treatments-header">
+    <h2>Our <em>Treatments</em> & Therapies</h2>
+    <p>A comprehensive range of naturopathic and dermatological treatments designed to heal naturally and sustainably.</p>
+  </div>
+  <div class="treatments-grid">
+    <div class="treatment-card">
+      <div class="tc-header">
+        <div class="tc-icon">🌿</div>
+        <div class="tc-title">Naturopathic Healing</div>
+      </div>
+      <div class="tc-body">
+        <p>Holistic treatments addressing root causes through natural therapies, diet, and lifestyle changes.</p>
+        <ul class="tc-list">
+          <li>Hydrotherapy</li>
+          <li>Herbal medicine</li>
+          <li>Nutritional therapy</li>
+          <li>Detox programs</li>
+        </ul>
+      </div>
+    </div>
+    <div class="treatment-card">
+      <div class="tc-header">
+        <div class="tc-icon">✨</div>
+        <div class="tc-title">Skin Care Treatments</div>
+      </div>
+      <div class="tc-body">
+        <p>Advanced dermatological procedures combined with natural formulations for lasting skin health.</p>
+        <ul class="tc-list">
+          <li>Acne & scar treatment</li>
+          <li>Pigmentation therapy</li>
+          <li>Anti-aging facials</li>
+          <li>Skin brightening</li>
+        </ul>
+      </div>
+    </div>
+    <div class="treatment-card">
+      <div class="tc-header">
+        <div class="tc-icon">🧘</div>
+        <div class="tc-title">Wellness & Detox</div>
+      </div>
+      <div class="tc-body">
+        <p>Comprehensive body purification programs to restore your natural vitality and energy levels.</p>
+        <ul class="tc-list">
+          <li>Full body detox</li>
+          <li>Stress management</li>
+          <li>Immunity boosting</li>
+          <li>Weight management</li>
+        </ul>
+      </div>
+    </div>
+    <div class="treatment-card">
+      <div class="tc-header">
+        <div class="tc-icon">💆</div>
+        <div class="tc-title">Hair & Scalp Care</div>
+      </div>
+      <div class="tc-body">
+        <p>Natural and clinical approaches to hair loss, dandruff, and scalp health restoration.</p>
+        <ul class="tc-list">
+          <li>Hair fall treatment</li>
+          <li>Scalp therapy</li>
+          <li>Natural PRP alternatives</li>
+          <li>Nutritional support</li>
+        </ul>
+      </div>
+    </div>
+    <div class="treatment-card">
+      <div class="tc-header">
+        <div class="tc-icon">🍃</div>
+        <div class="tc-title">Herbal & Ayurvedic</div>
+      </div>
+      <div class="tc-body">
+        <p>Integrating ancient Ayurvedic wisdom with modern practices for comprehensive healing.</p>
+        <ul class="tc-list">
+          <li>Panchakarma elements</li>
+          <li>Herbal formulations</li>
+          <li>Marma therapy</li>
+          <li>Dietary prescriptions</li>
+        </ul>
+      </div>
+    </div>
+    <div class="treatment-card">
+      <div class="tc-header">
+        <div class="tc-icon">🌸</div>
+        <div class="tc-title">Chronic Skin Conditions</div>
+      </div>
+      <div class="tc-body">
+        <p>Long-term management plans for psoriasis, eczema, and other chronic inflammatory skin disorders.</p>
+        <ul class="tc-list">
+          <li>Psoriasis management</li>
+          <li>Eczema care</li>
+          <li>Urticaria treatment</li>
+          <li>Lifestyle guidance</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<div class="resources">
+  <h2>Patient Resources & Education</h2>
+  <p>Reliable health information to guide your wellness journey</p>
+  <div class="res-grid">
+    <div class="res-card">
+      <div class="res-icon">📋</div>
+      <div class="res-title">Skin Health Guide</div>
+      <div class="res-desc">Comprehensive guide to understanding your skin type and maintaining optimal skin health.</div>
+    </div>
+    <div class="res-card">
+      <div class="res-icon">🥗</div>
+      <div class="res-title">Nutrition & Skin</div>
+      <div class="res-desc">How diet affects your skin health — foods to include and avoid for glowing skin.</div>
+    </div>
+    <div class="res-card">
+      <div class="res-icon">🌿</div>
+      <div class="res-title">Natural Remedies</div>
+      <div class="res-desc">Evidence-based natural remedies for common skin conditions and wellness maintenance.</div>
+    </div>
+    <div class="res-card">
+      <div class="res-icon">📞</div>
+      <div class="res-title">Book Appointment</div>
+      <div class="res-desc">Call +91-8401967133 or visit us at MP Nagar, Bhopal for a personalised consultation.</div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="test-header-row">
+    <h2>Patient <em>Success Stories</em></h2>
+  </div>
+  <div class="test-slider">
+    <div class="test-track" id="testTrackA">
+      <div class="t-slide">
+        <div class="t-card">
+          <div class="t-rating">★★★★★</div>
+          <p class="t-text">"Dr. Asha's naturopathic approach healed my chronic skin condition that conventional medicine couldn't resolve. The holistic treatment plan addressed everything — diet, lifestyle, and local skin treatments."</p>
+          <div class="t-author">
+            <div class="t-av">👩</div>
+            <div>
+              <div class="t-name">Kavita Sharma</div>
+              <div class="t-loc">MP Nagar, Bhopal</div>
+            </div>
+          </div>
+        </div>
+        <div class="t-card">
+          <div class="t-rating">★★★★★</div>
+          <p class="t-text">"I was skeptical about naturopathy but the results speak for themselves. My psoriasis improved dramatically within 3 months. Dr. Asha is knowledgeable and genuinely cares about patient wellbeing."</p>
+          <div class="t-author">
+            <div class="t-av">👨</div>
+            <div>
+              <div class="t-name">Arvind Kumar</div>
+              <div class="t-loc">Bhopal, MP</div>
+            </div>
+          </div>
+        </div>
+        <div class="t-card">
+          <div class="t-rating">★★★★★</div>
+          <p class="t-text">"The detox program at the clinic completely transformed my health. Skin is clearer, energy levels are higher, and I feel years younger. Highly recommend to anyone looking for natural solutions."</p>
+          <div class="t-author">
+            <div class="t-av">👩</div>
+            <div>
+              <div class="t-name">Meena Patel</div>
+              <div class="t-loc">Arera Colony, Bhopal</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPOINTMENT -->
+<section class="appointment" id="appointment">
+  <div class="appt-layout">
+    <div class="appt-form">
+      <h2>Book Your <em>Consultation</em></h2>
+      <div class="frow">
+        <div class="fg">
+          <label>Your Name</label>
+          <input type="text" placeholder="Full name">
+        </div>
+        <div class="fg">
+          <label>Phone</label>
+          <input type="tel" placeholder="+91 XXXXX XXXXX">
+        </div>
+      </div>
+      <div class="fg">
+        <label>Email</label>
+        <input type="email" placeholder="email@example.com">
+      </div>
+      <div class="fg">
+        <label>Treatment Needed</label>
+        <select>
+          <option>Select a treatment</option>
+          <option>Naturopathy Consultation</option>
+          <option>Skin Treatment</option>
+          <option>Detox Program</option>
+          <option>Hair & Scalp Care</option>
+          <option>Chronic Skin Condition</option>
+          <option>Wellness Program</option>
+        </select>
+      </div>
+      <div class="frow">
+        <div class="fg">
+          <label>Preferred Date</label>
+          <input type="date">
+        </div>
+        <div class="fg">
+          <label>Time Preference</label>
+          <select>
+            <option>Morning</option>
+            <option>Afternoon</option>
+            <option>Evening</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg">
+        <label>Health Concern</label>
+        <textarea rows="3" placeholder="Describe your health concern or symptoms..."></textarea>
+      </div>
+      <button class="sbtn" onclick="alert('Appointment request sent! Dr. Asha\'s team will call you within 2 hours to confirm.')">Request Appointment</button>
+    </div>
+    <div class="appt-info">
+      <h3>Visit Us Today</h3>
+      <div class="appt-info-cards">
+        <div class="aic">
+          <div class="aic-icon">📍</div>
+          <div>
+            <div class="aic-title">Location</div>
+            <div class="aic-val">Zone-1, Behind Star Arcade<br>M P Nagar, Bhopal, MP</div>
+          </div>
+        </div>
+        <div class="aic">
+          <div class="aic-icon">📞</div>
+          <div>
+            <div class="aic-title">Phone</div>
+            <div class="aic-val">+91-8401967133</div>
+          </div>
+        </div>
+        <div class="aic">
+          <div class="aic-icon">⏰</div>
+          <div>
+            <div class="aic-title">Clinic Hours</div>
+            <div class="aic-val">Mon–Sat: 9:00 AM – 7:00 PM</div>
+          </div>
+        </div>
+        <div class="aic">
+          <div class="aic-icon">👩‍⚕️</div>
+          <div>
+            <div class="aic-title">Specialist</div>
+            <div class="aic-val">Dr. Asha<br>BNYS, Naturopathy & Skin</div>
+          </div>
+        </div>
+      </div>
+      <div class="naturo-highlight">
+        <h4>"Heal Naturally, Live Fully"</h4>
+        <p>Combining the wisdom of naturopathy with advanced skin science for your complete health and wellness.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="fb-logo">
+        <div class="fb-logo-mark">🌿</div>
+        <div class="fb-logo-text">
+          <h3>Dr. Asha's Advance Naturopathy & Skin Clinic</h3>
+          <p>Natural Healing · Advanced Dermatology</p>
+        </div>
+      </div>
+      <p class="footer-desc">Providing holistic naturopathic and dermatological care in Bhopal for over 8 years. Our mission is to heal naturally, sustainably, and completely.</p>
+    </div>
+    <div class="fcol">
+      <h4>Treatments</h4>
+      <ul>
+        <li><a href="#">Naturopathy</a></li>
+        <li><a href="#">Skin Care</a></li>
+        <li><a href="#">Detox Programs</a></li>
+        <li><a href="#">Hair Treatments</a></li>
+        <li><a href="#">Herbal Therapy</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">+91-8401967133</a></li>
+        <li><a href="#">MP Nagar, Bhopal</a></li>
+        <li><a href="#appointment">Book Appointment</a></li>
+        <li><a href="#about">About Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2025 Dr. Asha's Advance Naturopathy & Skin Clinic, Bhopal · All Rights Reserved</div>
+</footer>
+
+<script>
+  let hcCur = 0;
+  const hcEl = document.getElementById('heroC');
+  const hInds = document.querySelectorAll('.hind');
+  function hcGo(n) { hcCur = n; hcEl.style.transform = `translateX(-${hcCur * 100}%)`; hInds.forEach((d,i) => d.classList.toggle('active', i===hcCur)); }
+  function hcNext() { hcGo((hcCur + 1) % 3); }
+  function hcPrev() { hcGo((hcCur - 1 + 3) % 3); }
+  setInterval(hcNext, 5000);
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; }});
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.treatment-card, .res-card, .t-card, .aic').forEach(el => {
+    el.style.opacity = '0'; el.style.transform = 'translateY(20px)'; el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
